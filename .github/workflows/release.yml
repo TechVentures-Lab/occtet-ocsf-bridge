@@ -55,8 +55,7 @@ jobs:
       - name: Generate CycloneDX v1.6 SBOM (Syft)
         run: |
           syft dist/occtet-ocsf-bridge-linux-amd64 \
-            -o cyclonedx-json="occtet-ocsf-bridge-${GITHUB_REF_NAME}.cdx.json" \
-            --schema-version 1.6
+            -o cyclonedx-json="occtet-ocsf-bridge-${GITHUB_REF_NAME}.cdx.json"
 
       - name: Go govulncheck pass log
         run: |
