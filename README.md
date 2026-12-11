@@ -109,12 +109,12 @@ validator logic.
 ## Install
 
 ```bash
-go install github.com/TechVentures-Studio/occtet-ocsf-bridge/cmd/occtet-ocsf-bridge@v0.1.0
+go install github.com/TechVentures-Lab/occtet-ocsf-bridge/cmd/occtet-ocsf-bridge@v0.1.0
 ```
 
 Prebuilt static binaries (linux/amd64, linux/arm64, darwin/arm64,
 windows/amd64) with `SHA256SUMS.txt` and a CycloneDX v1.6 SBOM are attached to
-each [release](https://github.com/TechVentures-Studio/occtet-ocsf-bridge/releases).
+each [release](https://github.com/TechVentures-Lab/occtet-ocsf-bridge/releases).
 
 ## License
 

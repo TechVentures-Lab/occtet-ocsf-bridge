@@ -1,4 +1,4 @@
-module github.com/TechVentures-Studio/occtet-ocsf-bridge
+module github.com/TechVentures-Lab/occtet-ocsf-bridge
 
 go 1.25.6
 

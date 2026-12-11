@@ -24,9 +24,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/TechVentures-Studio/occtet-ocsf-bridge/internal/config"
-	"github.com/TechVentures-Studio/occtet-ocsf-bridge/internal/occtet"
-	"github.com/TechVentures-Studio/occtet-ocsf-bridge/internal/ocsf"
+	"github.com/TechVentures-Lab/occtet-ocsf-bridge/internal/config"
+	"github.com/TechVentures-Lab/occtet-ocsf-bridge/internal/occtet"
+	"github.com/TechVentures-Lab/occtet-ocsf-bridge/internal/ocsf"
 )
 
 var binPath string

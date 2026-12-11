@@ -32,7 +32,7 @@ jobs:
             echo "Building ${out}"
             env CGO_ENABLED=0 GOOS="$os" GOARCH="$arch" \
               go build -trimpath -buildvcs=false \
-              -ldflags="-s -w -X github.com/TechVentures-Studio/occtet-ocsf-bridge/internal/config.Version=${TAG#v}" \
+              -ldflags="-s -w -X github.com/TechVentures-Lab/occtet-ocsf-bridge/internal/config.Version=${TAG#v}" \
               -o "$out" ./cmd/occtet-ocsf-bridge
           done
 

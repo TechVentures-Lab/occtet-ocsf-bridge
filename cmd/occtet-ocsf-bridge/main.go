@@ -23,11 +23,11 @@ import (
 	"path/filepath"
 	"syscall"
 
-	"github.com/TechVentures-Studio/occtet-ocsf-bridge/internal/config"
-	"github.com/TechVentures-Studio/occtet-ocsf-bridge/internal/cra"
-	"github.com/TechVentures-Studio/occtet-ocsf-bridge/internal/occtet"
-	"github.com/TechVentures-Studio/occtet-ocsf-bridge/internal/ocsf"
-	"github.com/TechVentures-Studio/occtet-ocsf-bridge/internal/sbom"
+	"github.com/TechVentures-Lab/occtet-ocsf-bridge/internal/config"
+	"github.com/TechVentures-Lab/occtet-ocsf-bridge/internal/cra"
+	"github.com/TechVentures-Lab/occtet-ocsf-bridge/internal/occtet"
+	"github.com/TechVentures-Lab/occtet-ocsf-bridge/internal/ocsf"
+	"github.com/TechVentures-Lab/occtet-ocsf-bridge/internal/sbom"
 )
 
 func main() {

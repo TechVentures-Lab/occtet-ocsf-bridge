@@ -17,7 +17,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/TechVentures-Studio/occtet-ocsf-bridge/internal/config"
+	"github.com/TechVentures-Lab/occtet-ocsf-bridge/internal/config"
 )
 
 // Response size ceilings (doc 04).
@@ -106,7 +106,7 @@ func NewClient(cfg *config.Config, bundle *OfflineBundle) *Client {
 
 // userAgent is the contract-mandated User-Agent (doc 03).
 func userAgent() string {
-	return "occtet-ocsf-bridge/" + config.Version + " (+https://github.com/TechVentures-Studio/occtet-ocsf-bridge)"
+	return "occtet-ocsf-bridge/" + config.Version + " (+https://github.com/TechVentures-Lab/occtet-ocsf-bridge)"
 }
 
 // do issues one logical request with bounded response reads, retries on

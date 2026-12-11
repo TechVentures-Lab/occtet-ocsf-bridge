@@ -13,7 +13,7 @@ import (
 
 // Version is the bridge version stamped into OCSF metadata and User-Agent.
 // It is a variable so release builds can set it with
-// -ldflags "-X github.com/TechVentures-Studio/occtet-ocsf-bridge/internal/config.Version=<tag>".
+// -ldflags "-X github.com/TechVentures-Lab/occtet-ocsf-bridge/internal/config.Version=<tag>".
 var Version = "0.1.0"
 
 // ProductVendor is the OCSF metadata.product.vendor_name.

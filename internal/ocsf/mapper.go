@@ -9,9 +9,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/TechVentures-Studio/occtet-ocsf-bridge/internal/config"
-	"github.com/TechVentures-Studio/occtet-ocsf-bridge/internal/occtet"
-	"github.com/TechVentures-Studio/occtet-ocsf-bridge/internal/sbom"
+	"github.com/TechVentures-Lab/occtet-ocsf-bridge/internal/config"
+	"github.com/TechVentures-Lab/occtet-ocsf-bridge/internal/occtet"
+	"github.com/TechVentures-Lab/occtet-ocsf-bridge/internal/sbom"
 )
 
 // Finding is one deterministic OCSF v1.3 Vulnerability Finding
