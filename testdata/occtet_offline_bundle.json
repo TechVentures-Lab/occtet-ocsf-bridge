@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "captured_at": "2026-12-10T18:05:00Z",
+  "vulnerablecode_packages": [
+    {
+      "purl": "pkg:golang/golang.org/x/net@v0.21.0",
+      "affected_by_vulnerabilities": [
+        {
+          "vulnerability_id": "VCID-demo-0001-high",
+          "aliases": ["CVE-2024-45338"],
+          "summary": "Non-linear parsing of case-insensitive content in html package can cause denial of service.",
+          "references": [
+            {
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-45338",
+              "scores": [
+                {
+                  "scoring_system": "cvssv3.1",
+                  "value": "7.5",
+                  "scoring_elements": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+                }
+              ]
+            }
+          ],
+          "fixed_by_packages": [
+            {
+              "purl": "pkg:golang/golang.org/x/net@v0.33.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/minimist@1.2.5",
+      "affected_by_vulnerabilities": [
+        {
+          "vulnerability_id": "VCID-demo-0002-crit",
+          "aliases": ["GHSA-xvch-5gv4-984h"],
+          "summary": "Prototype pollution vulnerability via crafted argument flags.",
+          "references": [
+            {
+              "url": "https://github.com/advisories/GHSA-xvch-5gv4-984h",
+              "scores": [
+                {
+                  "scoring_system": "cvssv3.1",
+                  "value": "9.8",
+                  "scoring_elements": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+                }
+              ]
+            }
+          ],
+          "fixed_by_packages": [
+            {
+              "purl": "pkg:npm/minimist@1.2.6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:golang/github.com/google/uuid@v1.6.0",
+      "affected_by_vulnerabilities": []
+    }
+  ],
+  "purldb_packages": {
+    "pkg:golang/golang.org/x/net@v0.21.0": {
+      "purl": "pkg:golang/golang.org/x/net@v0.21.0",
+      "declared_license_expression": "bsd-new",
+      "homepage_url": "https://pkg.go.dev/golang.org/x/net"
+    },
+    "pkg:npm/minimist@1.2.5": {
+      "purl": "pkg:npm/minimist@1.2.5",
+      "declared_license_expression": "mit",
+      "homepage_url": "https://github.com/minimistjs/minimist"
+    }
+  }
+}

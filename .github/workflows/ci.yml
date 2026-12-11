@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test, vet, license gate, offline E2E
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: go vet
+        run: go vet ./...
+
+      - name: go test -race (acceptance suite AT-01..AT-10, zero skipped)
+        run: go test -race ./... -v
+
+      - name: License hygiene gate (go-licenses)
+        run: |
+          go run github.com/google/go-licenses@latest check ./... \
+            --allowed_licenses=MIT,Apache-2.0,BSD-2-Clause,BSD-3-Clause,ISC
+
+      - name: Static build gate (CGO_ENABLED=0, single static binary)
+        run: |
+          CGO_ENABLED=0 go build -trimpath -buildvcs=false \
+            -o dist/occtet-ocsf-bridge ./cmd/occtet-ocsf-bridge
+
+      - name: Offline fixture E2E (zero API keys required)
+        run: |
+          ./dist/occtet-ocsf-bridge \
+            --sbom testdata/sbom_valid_1_6.cdx.json \
+            --offline-bundle testdata/occtet_offline_bundle.json \
+            --enable-purldb \
+            --timestamp 2026-12-10T20:00:00Z \
+            --ocsf-out /tmp/findings.ndjson \
+            --cra-md-out /tmp/cra-draft.md
+          test "$(wc -l < /tmp/findings.ndjson)" -eq 2
+          test -s /tmp/cra-draft.md
+
+      - name: Golden output byte-identity (deterministic)
+        run: |
+          ./dist/occtet-ocsf-bridge \
+            --sbom testdata/sbom_valid_1_6.cdx.json \
+            --offline-bundle testdata/occtet_offline_bundle.json \
+            --enable-purldb \
+            --timestamp 2026-12-10T20:00:00Z \
+            > /tmp/findings.live.ndjson
+          cmp /tmp/findings.live.ndjson testdata/expected_ocsf.ndjson
+
+      - name: Version flag
+        run: |
+          ./dist/occtet-ocsf-bridge version | grep -q '^occtet-ocsf-bridge version '
+          ./dist/occtet-ocsf-bridge --version | grep -q '^occtet-ocsf-bridge version '
+
+      - name: golangci-lint
+        uses: golangci/golangci-lint-action@55c2c1448f86e01eaae002a5a3a9624417608d84 # v6
+        with:
+          version: latest
+          args: --timeout=10m

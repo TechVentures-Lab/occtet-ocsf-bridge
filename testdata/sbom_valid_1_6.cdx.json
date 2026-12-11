@@ -1,0 +1,50 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:3e671687-395b-41f5-a30f-a58921a69b79",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-10T18:00:00Z",
+    "component": {
+      "type": "application",
+      "bom-ref": "app-demo-gateway",
+      "name": "eu-demo-gateway",
+      "version": "1.4.2"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg-go-net",
+      "name": "golang.org/x/net",
+      "version": "v0.21.0",
+      "purl": "pkg:golang/golang.org/x/net@v0.21.0?type=module"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg-npm-mini",
+      "name": "minimist",
+      "version": "1.2.5",
+      "purl": "pkg:npm/minimist@1.2.5"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg-clean-uuid",
+      "name": "github.com/google/uuid",
+      "version": "v1.6.0",
+      "purl": "pkg:golang/github.com/google/uuid@v1.6.0"
+    },
+    {
+      "type": "file",
+      "bom-ref": "file-no-purl",
+      "name": "custom-helper.bin",
+      "version": "0.1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    }
+  ]
+}

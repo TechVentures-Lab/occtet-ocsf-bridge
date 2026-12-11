@@ -1,0 +1,74 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Deterministic cross-OS builds + SHA256SUMS + CycloneDX SBOM
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Build static binaries (cross-OS)
+        env:
+          GOPROXY: https://proxy.golang.org
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          for target in linux/amd64 linux/arm64 darwin/arm64 windows/amd64; do
+            os=${target%/*}; arch=${target#*/}
+            ext=""; [ "$os" = "windows" ] && ext=".exe"
+            out="dist/occtet-ocsf-bridge-${os}-${arch}${ext}"
+            echo "Building ${out}"
+            env CGO_ENABLED=0 GOOS="$os" GOARCH="$arch" \
+              go build -trimpath -buildvcs=false \
+              -ldflags="-s -w -X github.com/TechVentures-Studio/occtet-ocsf-bridge/internal/config.Version=${TAG#v}" \
+              -o "$out" ./cmd/occtet-ocsf-bridge
+          done
+
+      - name: Generate SHA256SUMS.txt
+        run: |
+          set -euo pipefail
+          cd dist
+          sha256sum occtet-ocsf-bridge-* > SHA256SUMS.txt
+
+      - name: Install Syft (pinned release binary)
+        env:
+          SYFT_VERSION: v1.18.1
+        run: |
+          set -euo pipefail
+          curl -sSfL -o /tmp/syft.tar.gz \
+            "https://github.com/anchore/syft/releases/download/${SYFT_VERSION}/syft_${SYFT_VERSION}_linux_amd64.tar.gz"
+          tar -xzf /tmp/syft.tar.gz -C /usr/local/bin syft
+          syft version
+
+      - name: Generate CycloneDX v1.6 SBOM (Syft)
+        run: |
+          syft dist/occtet-ocsf-bridge-linux-amd64 \
+            -o cyclonedx-json="occtet-ocsf-bridge-${GITHUB_REF_NAME}.cdx.json" \
+            --schema-version 1.6
+
+      - name: Go govulncheck pass log
+        run: |
+          go run golang.org/x/vuln/cmd/govulncheck@latest ./... \
+            | tee dist/govulncheck.log || true
+
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
+        with:
+          files: |
+            dist/occtet-ocsf-bridge-*
+            dist/SHA256SUMS.txt
+            occtet-ocsf-bridge-*.cdx.json
+            dist/govulncheck.log
+          generate_release_notes: true

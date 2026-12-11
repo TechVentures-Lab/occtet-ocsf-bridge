@@ -1,0 +1,34 @@
+NOTICE
+======
+
+occtet-ocsf-bridge
+Copyright (c) 2026 "TECH VENTURES" ДПК (Tech Ventures R&D Lab)
+Licensed under the MIT License (see LICENSE).
+
+This product includes third-party software and data:
+
+1. CycloneDX Go (github.com/CycloneDX/cyclonedx-go)
+   Copyright (c) OWASP Foundation
+   Licensed under the Apache License, Version 2.0.
+   https://github.com/CycloneDX/cyclonedx-go
+
+2. OCSF Toolkit (github.com/ocsf/ocsf-toolkit)
+   Copyright the OCSF project contributors
+   Licensed under the Apache License, Version 2.0.
+   https://github.com/ocsf/ocsf-toolkit
+
+3. OCSF Schema v1.3.0 (compiled form, embedded at
+   internal/ocsf/schema/ocsf-1.3.0-compiled.json)
+   Copyright the OCSF project contributors
+   Licensed under the Apache License, Version 2.0.
+   Source: https://github.com/ocsf/ocsf-schema (tag 1.3.0),
+   compiled with https://github.com/ocsf/ocsf-schema-compiler
+
+4. package-url-go (github.com/package-url/packageurl-go)
+   Copyright (c) the purl authors
+   Licensed under the MIT License.
+   https://github.com/package-url/packageurl-go
+
+The embedded compiled OCSF v1.3.0 schema is Apache-2.0 licensed data
+published by the OCSF project; it is embedded unmodified apart from the
+schema-compiler output format.
